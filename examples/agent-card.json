@@ -1,0 +1,40 @@
+{
+  "name": "Prado Agent Harness",
+  "description": "Hybrid Python + Go multi-agent harness for software engineering workflows. Supervisor in LangGraph, A2A runtime in Go, evidence by default.",
+  "version": "0.1.0",
+  "supportedInterfaces": [
+    {
+      "url": "http://localhost:8080/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "analyze-codebase",
+      "name": "Analyze Codebase",
+      "description": "Inspect a repository or directory, summarize architecture, and propose improvements with citations.",
+      "tags": ["code", "analysis", "refactoring", "rag"],
+      "examples": [
+        "Analyze the current repository and suggest a modularization plan.",
+        "Review the Python agent code for potential improvements."
+      ]
+    },
+    {
+      "id": "generate-evidence",
+      "name": "Generate Evidence Report",
+      "description": "Produce a structured evidence artifact for a completed mission including traces, tool calls, and decisions.",
+      "tags": ["evidence", "audit", "reporting"],
+      "examples": [
+        "Generate the evidence report for the last analysis mission."
+      ]
+    }
+  ]
+}
