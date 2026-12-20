@@ -1,0 +1,9 @@
+evidence/
+*.pyc
+__pycache__/
+.venv/
+venv/
+go/bin/
+go/pkg/
+*.exe
+.DS_Store
