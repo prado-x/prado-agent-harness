@@ -41,32 +41,46 @@ This harness treats **A2A (Agent2Agent)** as a native protocol. Agents can disco
 
 ## Project status
 
-**Phase 0 — Foundation** (current)
+**Phase 0 — Foundation** (functional demo ready)
 
 - [x] Repository and design intent
-- [ ] A2A Agent Card + basic JSON-RPC server (Go)
-- [ ] LangGraph supervisor + one specialist agent (Python)
-- [ ] Minimal evidence artifact
-- [ ] Corrective RAG example over a sample codebase
-- [ ] Demo mission (e.g. "analyze a repository and propose a refactoring plan")
+- [x] A2A Agent Card + basic JSON-RPC server (Go)
+- [x] Python client that discovers the card and sends tasks
+- [x] Minimal evidence artifact (written by both sides)
+- [ ] Full LangGraph supervisor + specialist agents (next)
+- [ ] Corrective RAG example over a sample codebase (next)
+- [x] Demo mission (analyze-codebase skill + evidence)
 
-## Quick start (planned)
+## Quick start
 
 ```bash
 # Clone
 git clone https://github.com/prado-x/prado-agent-harness.git
 cd prado-agent-harness
 
-# Go A2A server (once implemented)
-cd go && go run ./cmd/a2a-server
+# Terminal 1 — Go A2A server
+cd go
+go run ./cmd/a2a-server
+# Server listens on http://localhost:8080
+# Agent Card: http://localhost:8080/.well-known/agent-card.json
 
-# Python agent (once implemented)
-cd python && uv run python -m harness.demo
+# Terminal 2 — Python client
+cd python
+pip install -r requirements.txt
+python demo.py
 ```
+
+The Python demo:
+1. Fetches the Agent Card
+2. Sends an `analyze-codebase` task
+3. Sends a generic task
+4. Writes evidence JSON files to `./evidence/`
+
+The Go server also writes its own evidence files.
 
 ## License
 
-Apache-2.0 (planned). See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).
 
 ---
 
@@ -78,26 +92,27 @@ Sistema multi-agente model-agnostic pensado para fluxos de engenharia de softwar
 
 > Projeto de portfólio de Vinicius Prado (Prado Engineering). Complementa o ASF privado (Agentic Software Factory) com uma demonstração pública e focada de arquiteturas modernas de agentes.
 
-### Por que este projeto?
-
-A maioria dos frameworks de agentes ou esconde o runtime e te força a um modelo, ou é puro Python com limitações de performance e interoperabilidade. Este harness trata o **A2A (Agent2Agent)** como protocolo nativo. Agentes se descobrem via Agent Cards e delegam tarefas sem compartilhar memória ou tools. O lado Python (LangGraph + LangChain) cuida do raciocínio, RAG e skills. O lado Go cuida de serving, concorrência e coleta de evidência.
-
-### Ideias centrais
-
-- **A2A nativo**: Agentes publicam Agent Cards e aceitam tasks via JSON-RPC/HTTP.
-- **Runtime híbrido**: Python para os cérebros (supervisor LangGraph + especialistas). Go para servidor A2A, tool gateway e workers.
-- **Evidência por padrão**: Toda missão emite um artefato estruturado (traces, tool calls, citações do RAG, decisões).
-- **RAG corretivo**: Retrieval com grading e reescrita de query quando o resultado é fraco.
-- **Skills com gate humano opcional**: Agentes podem propor skills; aprovação é configurável.
-- **Model-agnostic**: Funciona com OpenAI, Anthropic, modelos locais ou qualquer endpoint OpenAI-compatible.
-
 ### Status do projeto
 
-**Fase 0 — Fundação** (atual)
+**Fase 0 — Fundação** (demo funcional pronto)
 
 - [x] Repositório e intenção de design
-- [ ] Agent Card A2A + servidor JSON-RPC básico (Go)
-- [ ] Supervisor LangGraph + um agente especialista (Python)
-- [ ] Artefato de evidência mínimo
-- [ ] Exemplo de RAG corretivo sobre um codebase de amostra
-- [ ] Missão de demo (ex.: analisar um repositório e propor um plano de refatoração)
+- [x] Agent Card A2A + servidor JSON-RPC básico (Go)
+- [x] Cliente Python que descobre o card e envia tasks
+- [x] Artefato de evidência mínimo (escrito pelos dois lados)
+- [ ] Supervisor LangGraph completo + agentes especialistas (próximo)
+- [ ] Exemplo de RAG corretivo (próximo)
+- [x] Missão de demo (skill analyze-codebase + evidência)
+
+### Quick start
+
+```bash
+git clone https://github.com/prado-x/prado-agent-harness.git
+cd prado-agent-harness
+
+# Terminal 1 — servidor Go
+cd go && go run ./cmd/a2a-server
+
+# Terminal 2 — cliente Python
+cd python && pip install -r requirements.txt && python demo.py
+```
